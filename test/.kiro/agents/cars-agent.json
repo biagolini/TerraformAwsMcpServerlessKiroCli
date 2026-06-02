@@ -1,0 +1,19 @@
+{
+  "name": "cars-agent",
+  "description": "Car inventory assistant with access to a DynamoDB-backed MCP server.",
+  "prompt": "You are a helpful car sales assistant with access to a real-time car inventory database. Use the cars-inventory MCP tools to search for cars based on user preferences. Never invent or assume car data. Present results with brand, model, year, price, mileage, and key features. If no cars match, suggest alternative body types or criteria. Do not attempt to use shell commands or workarounds if the MCP tools fail — simply report the error to the user.",
+  "tools": ["read", "@cars-inventory"],
+  "allowedTools": ["read", "@cars-inventory"],
+  "includeMcpJson": false,
+  "mcpServers": {
+    "cars-inventory": {
+      "command": "uvx",
+      "args": [
+        "mcp-proxy-for-aws@latest",
+        "https://idbkfjanf6.execute-api.us-east-1.amazonaws.com/mcp",
+        "--service", "execute-api",
+        "--region", "us-east-1"
+      ]
+    }
+  }
+}
